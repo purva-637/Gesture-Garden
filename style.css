@@ -1,0 +1,585 @@
+
+/* =====================================
+   GESTURE GARDEN - MAGICAL EDITION
+   ===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --background: #080b16;
+    --panel: rgba(20, 23, 42, 0.85);
+    --purple: #a78bfa;
+    --pink: #f0abfc;
+    --lavender: #c4b5fd;
+    --text: #f4f0ff;
+    --muted: #a5a1bd;
+    --border: rgba(196, 181, 253, 0.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 10%, #24183e 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 85%, #17253b 0%, transparent 40%),
+        var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    color: inherit;
+    transition: 0.3s ease;
+}
+
+/* MAIN APPLICATION */
+
+.app-container {
+    min-height: 100vh;
+    padding: 22px;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 24px;
+    background: rgba(19, 20, 39, 0.82);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+    margin-bottom: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #a78bfa, #ec9de9);
+    border-radius: 15px;
+    font-size: 25px;
+    box-shadow: 0 0 25px rgba(167, 139, 250, 0.3);
+}
+
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    letter-spacing: 0.3px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a78bfa;
+    box-shadow: 0 0 12px #a78bfa;
+}
+
+.camera-button {
+    padding: 12px 19px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #9774ec, #c17ce6);
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(167, 139, 250, 0.2);
+}
+
+.camera-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(167, 139, 250, 0.4);
+}
+
+/* MAIN WORKSPACE */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 22px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    padding: 23px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(20px);
+}
+
+.panel-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+}
+
+.panel-heading p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.control-section {
+    margin-top: 30px;
+}
+
+.control-section h3,
+.garden-stats h3 {
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #b7a5e9;
+    margin-bottom: 15px;
+}
+
+/* ACTION BUTTONS */
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 9px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.035);
+    text-align: left;
+    font-size: 13px;
+}
+
+.action-button span:first-child {
+    font-size: 19px;
+}
+
+.action-button:hover {
+    background: rgba(167, 139, 250, 0.14);
+    border-color: var(--border);
+    transform: translateX(4px);
+}
+
+/* GARDEN THEMES */
+
+.theme-options {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.theme-button {
+    padding: 11px;
+    text-align: left;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid transparent;
+    font-size: 12px;
+}
+
+.theme-button:hover,
+.theme-button.active {
+    background: rgba(167, 139, 250, 0.15);
+    border-color: rgba(196, 181, 253, 0.3);
+}
+
+/* GESTURE GUIDE */
+
+.gesture-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.gesture-item > span {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(167, 139, 250, 0.12);
+    font-size: 19px;
+}
+
+.gesture-item strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.gesture-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 10px;
+}
+
+/* STATISTICS */
+
+.garden-stats {
+    margin-top: 30px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px;
+    margin-bottom: 9px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 12px;
+}
+
+.stat-card strong {
+    color: var(--pink);
+    font-size: 18px;
+}
+
+/* GARDEN DISPLAY */
+
+.garden-section {
+    min-width: 0;
+}
+
+.garden-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 5px 2px 18px;
+}
+
+.garden-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.garden-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.reset-button {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.reset-button:hover {
+    background: rgba(167, 139, 250, 0.16);
+}
+
+/* MAGICAL GARDEN */
+
+.garden-container {
+    position: relative;
+    min-height: 610px;
+    height: calc(100vh - 190px);
+    max-height: 850px;
+    overflow: hidden;
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    border-radius: 20px;
+
+    background:
+        radial-gradient(ellipse at 50% 90%, rgba(91, 52, 116, 0.35), transparent 45%),
+        radial-gradient(ellipse at 15% 20%, rgba(80, 62, 135, 0.2), transparent 40%),
+        linear-gradient(180deg, #10152b, #17182e 65%, #172d35);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.3),
+        inset 0 0 70px rgba(167, 139, 250, 0.06);
+}
+
+/* DECORATIVE GLOW */
+
+.garden-container::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    top: -170px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(164, 112, 231, 0.12);
+    filter: blur(90px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.garden-container::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 28%;
+    background: linear-gradient(
+        0deg,
+        rgba(15, 47, 42, 0.75),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* CANVAS */
+
+#gardenCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+/* WELCOME SCREEN */
+
+.garden-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 25px;
+    pointer-events: none;
+}
+
+.welcome-message {
+    max-width: 420px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: rgba(13, 16, 34, 0.48);
+    backdrop-filter: blur(15px);
+    pointer-events: auto;
+    animation: appear 1s ease;
+}
+
+.welcome-icon {
+    display: block;
+    font-size: 55px;
+    margin-bottom: 17px;
+    filter: drop-shadow(0 0 20px #e8a8ff);
+    animation: float 3s ease-in-out infinite;
+}
+
+.welcome-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome-message p {
+    color: #c4bfd9;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.welcome-message button {
+    margin-top: 22px;
+    padding: 12px 23px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #9c78eb, #db8cda);
+    font-weight: 600;
+    font-size: 12px;
+    box-shadow: 0 0 25px rgba(188, 136, 244, 0.25);
+}
+
+.welcome-message button:hover {
+    transform: scale(1.05);
+}
+
+/* CAMERA */
+
+#webcam {
+    display: none;
+}
+
+.camera-indicator {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    background: rgba(8, 11, 22, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 11px;
+    color: #c9c4da;
+    backdrop-filter: blur(10px);
+}
+
+/* FOOTER */
+
+.garden-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 17px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* NOTIFICATIONS */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    padding: 13px 22px;
+    border-radius: 30px;
+    background: rgba(35, 27, 59, 0.95);
+    border: 1px solid var(--border);
+    color: white;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+    z-index: 10;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+    }
+
+    .garden-section {
+        order: 1;
+    }
+
+    .garden-container {
+        height: 600px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .app-container {
+        padding: 12px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .header-status {
+        display: none;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .camera-button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .garden-heading {
+        align-items: flex-start;
+    }
+
+    .garden-heading h2 {
+        font-size: 20px;
+    }
+
+    .garden-container {
+        min-height: 480px;
+        height: 65vh;
+    }
+
+    .welcome-message {
+        padding: 20px;
+    }
+
+    .welcome-message h2 {
+        font-size: 22px;
+    }
+
+    .garden-footer {
+        flex-wrap: wrap;
+    }
+
+}

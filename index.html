@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d16">
+
+    <title>Gesture Garden | A Magical World</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">🌸</div>
+
+                <div>
+                    <h1>Gesture Garden</h1>
+                    <p>A little world of magic</p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span id="gardenStatus">Garden is sleeping</span>
+            </div>
+
+            <button class="camera-button" id="cameraButton">
+                <span>✋</span> Start Camera
+            </button>
+
+        </header>
+
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+
+            <!-- Left Control Panel -->
+            <aside class="sidebar">
+
+                <div class="panel-heading">
+                    <h2>Your Garden</h2>
+                    <p>Make something magical</p>
+                </div>
+
+                <!-- Garden Actions -->
+                <section class="control-section">
+
+                    <h3>GARDEN ACTIONS</h3>
+
+                    <button class="action-button" id="plantButton">
+                        <span>🌱</span>
+                        <span>Plant a Seed</span>
+                    </button>
+
+                    <button class="action-button" id="bloomButton">
+                        <span>🌺</span>
+                        <span>Bloom Flowers</span>
+                    </button>
+
+                    <button class="action-button" id="rainButton">
+                        <span>🌧️</span>
+                        <span>Make it Rain</span>
+                    </button>
+
+                    <button class="action-button" id="windButton">
+                        <span>🍃</span>
+                        <span>Create Wind</span>
+                    </button>
+
+                </section>
+
+
+                <!-- Garden Themes -->
+                <section class="control-section">
+
+                    <h3>GARDEN THEMES</h3>
+
+                    <div class="theme-options">
+
+                        <button class="theme-button active"
+                            data-theme="enchanted">
+                            🌙 Enchanted
+                        </button>
+
+                        <button class="theme-button"
+                            data-theme="sunset">
+                            🌅 Sunset
+                        </button>
+
+                        <button class="theme-button"
+                            data-theme="dream">
+                            ✨ Dream World
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Gesture Guide -->
+                <section class="control-section gesture-guide">
+
+                    <h3>GESTURE GUIDE</h3>
+
+                    <div class="gesture-item">
+                        <span>🖐️</span>
+                        <div>
+                            <strong>Open Palm</strong>
+                            <small>Bloom flowers</small>
+                        </div>
+                    </div>
+
+                    <div class="gesture-item">
+                        <span>🤏</span>
+                        <div>
+                            <strong>Pinch Fingers</strong>
+                            <small>Plant a seed</small>
+                        </div>
+                    </div>
+
+                    <div class="gesture-item">
+                        <span>👋</span>
+                        <div>
+                            <strong>Move Hand</strong>
+                            <small>Create wind</small>
+                        </div>
+                    </div>
+
+                    <div class="gesture-item">
+                        <span>🙌</span>
+                        <div>
+                            <strong>Two Hands</strong>
+                            <small>Activate rain</small>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- Garden Statistics -->
+                <section class="garden-stats">
+
+                    <h3>YOUR LITTLE WORLD</h3>
+
+                    <div class="stat-card">
+                        <span>🌷 Flowers</span>
+                        <strong id="flowerCount">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🌱 Seeds</span>
+                        <strong id="seedCount">0</strong>
+                    </div>
+
+                </section>
+
+            </aside>
+
+
+            <!-- Garden Display -->
+            <section class="garden-section">
+
+                <div class="garden-heading">
+
+                    <div>
+                        <h2>Welcome to your garden</h2>
+                        <p>Every little gesture creates a little magic.</p>
+                    </div>
+
+                    <button id="resetButton" class="reset-button">
+                        ↻ Reset Garden
+                    </button>
+
+                </div>
+
+
+                <!-- Interactive Garden -->
+                <div class="garden-container" id="gardenContainer">
+
+                    <div class="garden-overlay">
+
+                        <div class="welcome-message" id="welcomeMessage">
+
+                            <span class="welcome-icon">🌸</span>
+
+                            <h2>Your magical world awaits</h2>
+
+                            <p>
+                                Start your camera or use the controls
+                                to bring your garden to life.
+                            </p>
+
+                            <button id="exploreButton">
+                                Explore Garden ✨
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Canvas for Garden Animations -->
+                    <canvas id="gardenCanvas"></canvas>
+
+                    <!-- Hidden Camera Elements -->
+                    <video id="webcam" autoplay playsinline></video>
+
+                    <div class="camera-indicator">
+                        <span class="status-dot"></span>
+                        <span id="cameraStatus">Camera not connected</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Bottom Information -->
+                <div class="garden-footer">
+
+                    <div class="footer-item">
+                        <span>✨</span>
+                        <span>Made with a little magic</span>
+                    </div>
+
+                    <div class="footer-item">
+                        <span>🌿</span>
+                        <span>Grow your own world</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Notification -->
+    <div class="toast" id="toast">
+        Welcome to Gesture Garden! 🌸
+    </div>
+
+
+    <!-- JavaScript -->
+   <script type="module" src="script.js"></script>
+
+</body>
+</html>
